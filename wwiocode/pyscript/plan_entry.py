@@ -673,6 +673,12 @@ class NextToScanTool:
             ORDER BY MAX(s.alpha_time_est) IS NOT NULL, MAX(s.alpha_time_est), t.slug
             """
         ).fetchall()
+        infodir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "towninfo")
+        info_slugs = {fname[:-3] for fname in os.listdir(infodir)
+                      if re.fullmatch(r"[a-z_]+_[a-z]{2}\.md", fname)}
+        # A document first ingested from working/playwright_output can create
+        # a non-town row. Only actual town write-ups belong in the scan queue.
+        rows = [row for row in rows if row[0] in info_slugs]
         knownset = {slug for slug, _, _, _ in rows}
         if daily:
             limit = -(-len(rows) // 7)
@@ -684,10 +690,8 @@ class NextToScanTool:
             rows = [r for r in rows if r[3] is None or r[3] >= due_days - 0.25]
         rows = [(slug, last, count, None if days is None else int(days)) for slug, last, count, days in rows]
 
-        infodir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "towninfo")
         # Only <town>_<st>.md files - skips non-town notes like PATTERNS.md
-        missing = sorted(fname[:-3] for fname in os.listdir(infodir)
-                         if re.fullmatch(r"[a-z_]+_[a-z]{2}\.md", fname) and fname[:-3] not in knownset)
+        missing = sorted(info_slugs - knownset)
 
         if missing:
             print(f"{len(missing)} towninfo write-up(s) with no town row in the DB (never scanned):")
@@ -831,16 +835,20 @@ class DailyReportTool:
             "SELECT COUNT(*) FROM documents d WHERE NOT EXISTS (SELECT 1 FROM analysis_log a WHERE a.document_id = d.id)"
         ).fetchone()[0]
         contactdue = len(DB.contact_search_candidates(conn, limit=-1))
-        stilldue = conn.execute(
+        due_rows = conn.execute(
             """
-            SELECT COUNT(*) FROM (
-                SELECT t.id, MAX(s.alpha_time_est) AS lastgood
+            SELECT slug, lastgood FROM (
+                SELECT t.slug, MAX(s.alpha_time_est) AS lastgood
                 FROM town t LEFT JOIN scan_log s ON s.town_id = t.id
                      AND s.omega_time_est IS NOT NULL
                      AND COALESCE(s.notes, '') NOT LIKE 'FAILED%'
                 GROUP BY t.id)
             WHERE lastgood IS NULL OR julianday('now') - julianday(lastgood) >= ? - 0.25
-            """, (due_days,)).fetchone()[0]
+            """, (due_days,)).fetchall()
+        infodir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "towninfo")
+        info_slugs = {fname[:-3] for fname in os.listdir(infodir)
+                      if re.fullmatch(r"[a-z_]+_[a-z]{2}\.md", fname)}
+        stilldue = sum(slug in info_slugs for slug, _ in due_rows)
         print("## Outstanding")
         print(f"- {unanalyzed} document(s) not yet analyzed")
         print(f"- {stilldue} town(s) still due for a scan (last good scan >= {due_days}d ago)")

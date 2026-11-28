@@ -21,7 +21,14 @@ still `FetchUrl`-able.
 - Static PDF path: `sites/g/files/vyhlif916/f/agendas/milton_pb_agenda_
   {MM-DD-YY}.pdf`. Meetings: 1st & 3rd Tuesday monthly, 6pm.
 
-## Minutes (as of 2026-10-27)
+## Minutes (as of 2026-11-27)
+
+- 2026-11-27: agenda PDF URL and minutes PDF URL are static, so `FetchUrl`
+  works (no ClaimDownload). Get the file href from the entry page via
+  `eval` on `a` hrefs matching vyhlif. 11/17 minutes were PDF
+  (`minutes/planning_board_11_17_2026_draft_minutes-bww_rev.pdf`); 10/20
+  minutes still .doc (not ingestible). Minutes index also lists 4/7-8/4
+  drafts not in DB (not fetched).
 
 - Minutes index: `/node/107/minutes/2026`; entries at
   `/planning-board/minutes/planning-board-draft-meeting-minutes-{n}`.

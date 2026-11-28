@@ -8,6 +8,8 @@
 
 > **Update 2026-10-25:** Materials can be posted ~2 days before a meeting (10/27 PB packet was 143 MB / 528 pp). Agenda may be re-posted as `AgendaFinal` (e.g. 10/13); on the minutes/materials tabs earlier files stay listed, so use `.first()` on gridcell locators when names repeat. Minutes name may contain a space (`2026.10.13 PlanningBoard.Minutes.pdf`); PB minutes appeared ~12 days after the meeting.
 
+> **Update 2026-11-27:** Meetings are posted weeks ahead (12/8 PB and 12/3, 12/10 TRC already had agenda + materials on 11/27; 12/10 TRC materials 214 MB / 1437 pp). `FetchUrl dest=working/dover_nh` keeps the token prefix; `ClaimDownload file=<that path> dest=working/dover_nh name=<clean>` renames it in place. Meeting list sorts newest first, so `slice(0,12)` of the grid items covers it.
+
 Investigated: 2026-09-12
 
 Platform: **Treeno** document-management system (see PATTERNS.md), not

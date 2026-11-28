@@ -58,6 +58,12 @@ PATTERNS.md). No Cloudflare/bot-challenge on either system.
   labeled "prior to February 2017" — current agendas are NOT mirrored
   here, only on Legistar.
 
+- Note (2026-11-27): FetchUrl of `ArchiveCenter/ViewFile/Item/{id}` for draft
+  minutes saves as `YYYYMMDD (Draft) - DECOY.pdf` (name from the server's
+  Content-Disposition); it is still the real draft minutes. Archive list
+  was current through 11/18/2026 (Draft); Legistar calendar's newest
+  Planning Board entries were 11/18 and 11/2.
+
 ## Document content
 
 - **Agenda PDF** (via Legistar `View.ashx?M=A`): the richest, most

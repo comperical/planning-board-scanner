@@ -22,6 +22,10 @@ towns').
   for a meeting are posted ~1-2 weeks after. "Zoning Amendment Review"
   agendas (1st Thursday) also appear.
 
+- Scan 2026-11-27: plain `FetchUrl` (incl. `?packet=true`) worked fine, no
+  browser download needed. Agenda for 12/3 was posted by 11/27 along with a
+  packet.
+
 ## Document content
 
 - **Agenda PDF** (Jul 16, 2026, 193KB): real content — `PdfKeywordScan`

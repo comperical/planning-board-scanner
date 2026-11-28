@@ -48,6 +48,12 @@ event/...` search results). No bot protection.
 - Files `wp-content/uploads/2026/03/{M-D-YY}-PB-Approved.pdf` - all 2026
   minutes so far sit in the `2026/03` upload folder.
 
+## Scan notes (2026-11-27)
+
+- FetchUrl works (no block). Still all in `uploads/2026/03/`. Newest: 10-20-26
+  (~5 wk lag; 11/17 not yet up). Link text again wrong (10-20-26 label on the
+  2-17-26 file) - trust href. 9-15 file is `9-15-26-PB-Approved-1.pdf`.
+
 ## Sample files downloaded
 
 - `working/alton_nh/7-21-26-PB-Approved.pdf`

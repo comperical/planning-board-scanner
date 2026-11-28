@@ -21,6 +21,9 @@ standard CivicPlus Agenda Center (see PATTERNS.md) — no bot protection.
   to 1/7/2026 but are not ingested in DB.
 - Checked 2026-11-05: newest PB agenda 11/4 (id 3072); 10/7 and 10/21
   minutes still not posted. Growth Mgmt rows (10/6, 11/17) skipped.
+- Checked 2026-11-27: newest PB agenda 12/2 (id 3086), also 11/18 (3078);
+  10/7 minutes now posted (ingested). 10/21 and 11/4 minutes still not
+  posted. Growth Mgmt rows (11/17, 11/24) skipped.
 - **CHANGE 2026-09-24:** plain `FetchUrl` now 403s (Cloudflare);
   browser `<a download>` + `ClaimDownload` works.
 

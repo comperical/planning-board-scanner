@@ -8,6 +8,8 @@
 
 > **Update 2026-11-05:** Events API works again (200). In bash use single-quoted eval so `$filter`/`$orderby` aren't expanded. As of 11/5, PB events 9/8 (Workshop+Meeting), 10/13 had no publishedFiles; 11/10 and 12/8 PB meetings are placeholders, no files.
 
+> **Update 2026-11-27:** Events API works; `contains(eventName,'Planning')` in `$filter` works to narrow results. Still no publishedFiles for PB 9/8 (Workshop+Meeting), 10/13, 11/10; 12/8 and 1/12/2027 are placeholders. A "Long-Range Planning Subcommittee" 8/3 event has Agenda (7807) + Packet (7808) - not ingested (subcommittee, not PB).
+
 Investigated: 2026-09-12
 
 Platform: **CivicClerk** SPA portal (see PATTERNS.md), a different

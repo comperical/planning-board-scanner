@@ -10,6 +10,8 @@ Board section loads collapsed, needs a click to expand.
 
 - Main site: `https://goffstownnh.gov` (also `www.`). Agenda Center:
   `/AgendaCenter`.
+- As of 2026-11-27 plain `FetchUrl` on ViewFile URLs still works (no
+  Cloudflare). Minutes save as extensionless `_{MMDDYYYY}-{id}` (real PDF).
 - Meetings: roughly biweekly, Mildred Stark Meeting Room, 16 Main Street.
 
 ## Document content

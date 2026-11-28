@@ -80,6 +80,10 @@ until it does (re-run, or take one `snapshot`). Then:
 
 - Widget needed a second `eval` retry (first returned empty). Downloads landed in `working/playwright_output/` this time and ClaimDownload worked. Only ~6 events listed (9/10 onward). 9/10 approved minutes appeared ~8 weeks after the meeting.
 
+## Scan notes (2026-11-27)
+
+- /866/ widget needed one eval retry; downloads landed in `working/playwright_output/` and ClaimDownload worked. Menus can also include "Agenda Packet (PDF)" (12/7 zoning-amendment hearing). 11/2 approved minutes posted ~3.5 weeks after meeting; 11/16 non-approved minutes posted within ~11 days.
+
 ## Scan notes (2026-10-25)
 
 - /866/ widget rendered fine. Downloads land in `.playwright-cli/<slug>.pdf` (NOT working/playwright_output) - ClaimDownload rejects that path (must start with working/), so `mv` the file into working/pelham_nh/ directly, then IngestPdfTool.

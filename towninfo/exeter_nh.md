@@ -15,7 +15,11 @@ items. Links: `/AgendaCenter/ViewFile/Agenda/_MMDDYYYY-{id}` (PDF),
 `?html=true`, `?packet=true`; minutes at `/AgendaCenter/ViewFile/Minutes/_MMDDYYYY-{id}`.
 Calendar: `/calendar.aspx?CID=...`. Agenda Center lists only Nov 5 + MPOC
 10/29, 9/9 for Aug-Nov 2026 (it appears backfilled only partially); Aug-Oct docs
-in DB came from the old site. FetchUrl-blocking status on this new site not tested.
+in DB came from the old site. **FetchUrl works** on the new site (tested 2026-11-27, no
+Cloudflare block). Agenda PDF = 1-page notice (`.../Agenda/_MMDDYYYY-id`, saved as
+MMDDYYYY.pdf); `?packet=true` returns the real packet PDF (saved as MMDDYYYYPlus.pdf; 11/19
+packet was 49 MB/237 pp). Extract links with headed-browser eval on `#table8 a`.
+No minutes posted on the new Agenda Center (the "Minutes" links are empty).
 Older notes below describe the old Drupal site.
 
 ## Platform notes (old Drupal site)

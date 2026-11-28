@@ -23,6 +23,13 @@ PATTERNS.md), same family as Derry/Nottingham. No bot protection.
   FetchUrl works (no bot block). Agenda PDF names vary (e.g.
   `10-26-2026_planning_board_workshop_agenda.pdf`); get href from the agenda page.
 
+- 2026-11 note: `FetchUrl` on the `/planning-board/minutes/minutes-NNN` redirect
+  page now returns 403. Workaround: `playwright-cli goto` that page (browser
+  lands on the final PDF URL, shown as Page URL), then `FetchUrl` the static
+  `sites/g/files/vyhlif1226/f/minutes/...pdf` URL (works). Agenda PDFs may be
+  named like `agendas/pn_pb_2026-11-18_revised.pdf`. Listing pages show dates
+  in each entry's list item text.
+
 ## Document content
 
 - **Agenda PDF** (Sept 16, 2026, 173KB): real content — `PdfKeywordScan`

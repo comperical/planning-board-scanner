@@ -23,6 +23,19 @@ CivicPlus Agenda Center (see PATTERNS.md) — no bot protection.
   `tr` rows under the "Planning Board" h2. Minutes via FetchUrl save with
   no extension (`_MMDDYYYY-id`); ingest accepts that name as-is.
 
+## Access update (2026-11-27)
+
+- The `deerfieldnh.gov` TLS certificate expired on 2026-11-17. Both browser
+  navigation and `FetchUrl` reject it by default. In a headed `planscan`
+  browser, open Advanced on the certificate warning and proceed to the
+  public archive; then download ViewFile links with browser `<a download>`
+  clicks and `ClaimDownload`. Avoid entering credentials while the
+  certificate is expired. The listing itself and PDF downloads worked.
+- Latest posted Planning Board entries on 11/27: 11/11 agenda and minutes,
+  11/25 agenda, 12/9 public hearing notice (Map 204 Lot 7), and 12/15
+  regional comprehensive plan notice. `FetchUrl` fails certificate
+  verification until the town renews the certificate.
+
 ## Document content
 
 - First sample (Sept 9, 2026, 74KB): 0 keyword hits — likely
