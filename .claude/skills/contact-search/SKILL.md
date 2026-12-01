@@ -25,8 +25,8 @@ name the engineer or developer the first agenda didn't). Never-searched
 projects come first, newest first - they're the freshest leads;
 `large_first=true` puts `large` projects ahead of everything. Retries
 print the last search's outcome and notes - read them before searching
-the same names again. `non-construction` projects (rezonings, permits)
-are skipped by default; pass `include_noncon=true` only if asked.
+the same names again. `non-construction` projects (rezonings, condo
+conversions, permits) are included - judge each on its named parties.
 `town=<slug>` restricts to one town.
 
 ## 2. Pull out the names
@@ -129,7 +129,7 @@ A create's `"ref"` stands in for its new id in later link ops:
   {"op": "link", "project_id": 295, "contact_ids": ["cornerstone"]},
   {"op": "link", "project_id": 294, "contact_ids": ["cornerstone", 161]},
   {"op": "log", "project_ids": [295, 294], "outcome": "found", "notes": "Cornerstone Survey (new)"},
-  {"op": "log", "project_ids": [502, 501, 486], "outcome": "skipped", "notes": "non-construction"}
+  {"op": "log", "project_ids": [502, 501, 486], "outcome": "skipped", "notes": "private homeowners"}
 ]
 ```
 

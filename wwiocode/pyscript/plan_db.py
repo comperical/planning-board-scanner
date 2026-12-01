@@ -920,12 +920,11 @@ def log_contact_search(conn, project_id, outcome, notes="", *, commit=True):
 
 
 def contact_search_candidates(conn, *, limit=10, retry_days=30, large_first=False,
-                              include_noncon=False, town=""):
+                              town=""):
     """Projects due for a contact search, as rows of (project_id, slug,
     tag_set, short_desc, last_searched_at, last_outcome, last_notes).
 
-    A project is due when it has no contact_project rows (and, unless
-    include_noncon, isn't tagged non-construction) and either:
+    A project is due when it has no contact_project rows and either:
       - it has never been searched, or
       - its last search is at least retry_days old, or
       - more documents are linked to it now than at its last search.
@@ -947,7 +946,6 @@ def contact_search_candidates(conn, *, limit=10, retry_days=30, large_first=Fals
         JOIN town t ON t.id = p.town_id
         LEFT JOIN last ON last.project_id = p.id
         WHERE NOT EXISTS (SELECT 1 FROM contact_project cp WHERE cp.project_id = p.id)
-          AND (? OR COALESCE(p.tag_set, '') NOT LIKE '%non-construction%')
           AND (? = '' OR t.slug = ?)
           AND (last.project_id IS NULL
                OR julianday('now') - julianday(last.searched_at) >= ?
@@ -961,7 +959,7 @@ def contact_search_candidates(conn, *, limit=10, retry_days=30, large_first=Fals
     """
     return conn.execute(
         query,
-        (int(include_noncon), town, town, retry_days, int(large_first), limit),
+        (town, town, retry_days, int(large_first), limit),
     ).fetchall()
 
 

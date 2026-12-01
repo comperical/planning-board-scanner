@@ -562,7 +562,7 @@ class BatchContactOpsTool:
           {"op": "link", "project_id": 164, "contact_ids": ["gpi", 204]},
           {"op": "log", "project_id": 164, "outcome": "found", "notes": "GPI (new), Volta Oil (reused)"},
           {"op": "log", "project_ids": [502, 501, 486], "outcome": "skipped",
-           "notes": "non-construction"}
+           "notes": "private homeowners"}
         ]
 
     Args: (none - write working/CONTACT_OPS.json, then run this)
@@ -591,7 +591,7 @@ class LogContactSearchTool:
     retry_days pass or a new document is linked to them.
 
     project_ids= logs the same outcome and notes for several projects at
-    once (e.g. a run of non-construction skips); every id is checked
+    once (e.g. a run of private-homeowner skips); every id is checked
     first, so a bad id logs nothing.
 
     Args: project_id=<id> | project_ids=<id>,<id>,...  outcome=found|none_found|skipped  [notes=...]
@@ -619,28 +619,27 @@ class LogContactSearchTool:
 
 
 class NextForContactSearchTool:
-    """List projects due for a contact search: no linked contacts, not
-    tagged non-construction, and either never searched, last searched
+    """List projects due for a contact search: no linked contacts, and
+    either never searched, last searched
     retry_days= or more ago, or linked to a new document since the last
     search. Never-searched projects first, newest project first within
     each group; large_first=true puts `large` projects ahead of everything.
     Prints the last search's outcome/notes for retries.
 
     Args: [limit=<n>] (default 10)  [retry_days=<n>] (default 30)
-          [large_first=true]  [include_noncon=true]  [town=<slug>]
+          [large_first=true]  [town=<slug>]
     """
 
     def run_op(self, argmap):
         limit = argmap.getInt("limit", 10)
         retry_days = argmap.getInt("retry_days", 30)
         large_first = argmap.getBit("large_first", False)
-        include_noncon = argmap.getBit("include_noncon", False)
         town = argmap.getStr("town", "")
 
         conn = DB.get_connection()
         rows = DB.contact_search_candidates(
             conn, limit=limit, retry_days=retry_days, large_first=large_first,
-            include_noncon=include_noncon, town=town)
+            town=town)
 
         if not rows:
             print("No projects due for a contact search" + (f" in {town}" if town else "") + ".")
